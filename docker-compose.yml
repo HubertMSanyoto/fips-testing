@@ -1,0 +1,15 @@
+version: '3.8'
+
+services:
+  rhel-fips-test:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: rhel-fips-test:latest
+    container_name: rhel-fips-test
+    # Run with necessary privileges for FIPS
+    privileged: false
+    volumes:
+      - ./main.py:/app/main.py:ro
+    command: python3 main.py
+
